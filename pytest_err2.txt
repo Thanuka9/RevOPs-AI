@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.0.2, pluggy-1.6.0 -- C:\Program Files\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: D:\RevOps AI
+plugins: anyio-4.11.0
+collecting ... collected 6 items
+
+tests/test_api.py::test_predict_endpoint PASSED                          [ 16%]
+tests/test_api.py::test_audit_run_endpoint PASSED                        [ 33%]
+tests/test_api.py::test_monday_ingestion_endpoint PASSED                 [ 50%]
+tests/test_auth.py::test_read_main PASSED                                [ 66%]
+tests/test_auth.py::test_register_user FAILED                            [ 83%]
+tests/test_auth.py::test_login_user PASSED                               [100%]
+
+================================== FAILURES ===================================
+_____________________________ test_register_user ______________________________
+
+    def test_register_user():
+        response = client.post(
+            "/auth/register",
+            json={"email": "test@example.com", "password": "password123"}
+        )
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400 Bad Request]>.status_code
+
+tests\test_auth.py:39: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_auth.py::test_register_user - assert 400 == 200
+========================= 1 failed, 5 passed in 6.24s =========================
+
