@@ -11,6 +11,6 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
     # Database
-    DATABASE_URL: str = os.environ.get("DATABASE_URL", "mysql+pymysql://root:password@localhost:3306/revops_db")
+    DATABASE_URL: str = os.environ.get("DATABASE_URL", "sqlite:///./revops.db")
 
 settings = Settings()

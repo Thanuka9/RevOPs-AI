@@ -13,3 +13,4 @@ passlib[bcrypt]
 python-multipart
 httpx
 email-validator
+joblib

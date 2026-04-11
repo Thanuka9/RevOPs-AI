@@ -1,112 +1,34 @@
-body {
-  margin: 0;
-  font-family: 'Inter', -apple-system, sans-serif;
-  background-color: #0d1117;
-  color: #c9d1d9;
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: #131313; 
+    color: #fff; 
+    margin: 0; 
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
 }
 
-.login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+h1, h2, h3, h4, .display-md { 
+    font-family: 'Manrope', sans-serif; 
+    font-weight: 700;
 }
 
-.login-card {
-  background: #161b22;
-  padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
+button { 
+    transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.login-card h2 {
-  margin-top: 0;
-  color: #58a6ff;
+button:hover { 
+    transform: translateY(-1px);
+    opacity: 0.9;
 }
 
-.input-field {
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 16px;
-  border: 1px solid #30363d;
-  border-radius: 6px;
-  background: #0d1117;
-  color: #c9d1d9;
-  box-sizing: border-box;
+button:active { 
+    transform: translateY(0);
 }
 
-.login-btn, .action-btn {
-  width: 100%;
-  padding: 12px;
-  background: #238636;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.login-btn:hover, .action-btn:hover {
-  background: #2ea043;
-}
-
-.error-text {
-  color: #f85149;
-  margin-bottom: 16px;
-}
-
-.dashboard-container {
-  min-height: 100vh;
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background: #161b22;
-  border-bottom: 1px solid #30363d;
-}
-
-.navbar h2 {
-  margin: 0;
-  color: #58a6ff;
-}
-
-.logout-btn {
-  background: transparent;
-  color: #f85149;
-  border: 1px solid #f85149;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.logout-btn:hover {
-  background: rgba(248, 81, 73, 0.1);
-}
-
-.main-content {
-  padding: 2rem;
-}
-
-.card {
-  background: #161b22;
-  border-radius: 12px;
-  padding: 2rem;
-  max-width: 600px;
-  margin: 0 auto;
-  border: 1px solid #30363d;
-}
-
-.status-message {
-  margin-top: 20px;
-  padding: 12px;
-  background: #0d1117;
-  border-radius: 6px;
-  border-left: 4px solid #58a6ff;
+table tr:hover { 
+    background-color: #201f1f; 
 }

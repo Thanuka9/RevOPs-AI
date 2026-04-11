@@ -11,3 +11,10 @@ class RCMRecord(Base):
     paid_amount = Column(Float, nullable=True)
     status = Column(String(50), nullable=True)
     audit_notes = Column(JSON, nullable=True) # Stores flagged missing info
+
+class AgentPod(Base):
+    __tablename__ = "agent_pods"
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), unique=True, index=True)
+    status = Column(String(500), default="Idle")
+    health = Column(String(100), default="Optimal")

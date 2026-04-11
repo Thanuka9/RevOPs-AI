@@ -1,25 +1,26 @@
-import pandas as pd
-from sklearn.linear_model import LinearRegression
-import numpy as np
-
-# A mocked model instance for the MVP
-# In a real scenario, this would be loaded via joblib or pickle.
-model = LinearRegression()
-
-# Simulate a pre-trained state
-# Let's say it predicts days to payment based on billed_amount and a dummy 'complexity' feature
-model.coef_ = np.array([0.05, 2.5])
-model.intercept_ = 10.0
-
 def predict_payment_days(billed_amount: float, claim_complexity: int = 1, cpt_code: str = None) -> float:
     """
     Predicts the number of days until a claim is paid.
-    Uses a minimal pre-trained (simulated) linear regression model.
+    Uses the production joblib model if available.
     """
-    # Incident #1: Model recalibrated to separate CPT 64555 and 64590 neurostimulation complexities natively
-    if cpt_code in ["64555", "64590", "J2003", "J0665"]:
-        claim_complexity += 3 # Increase complexity modifier for specific hardware configs
-        
-    features = np.array([[billed_amount, claim_complexity]])
-    prediction = model.predict(features)
-    return round(prediction[0], 2)
+    import os
+    model_path = "app/ml/rcm_model.joblib"
+    if os.path.exists(model_path):
+        import joblib
+        persisted_model = joblib.load(model_path)
+        weights = persisted_model.get("weights", {})
+        base_days = float(weights.get("base_days", 15))
+        w_billed = float(weights.get("weight_billed_amount", 0.001))
+    else:
+        base_days = 10.0
+        w_billed = 0.05
+
+    w_complexity = 2.5
+    if cpt_code in ["64555", "64590", "J2003"]:
+        claim_complexity += 3
+
+    prediction = (billed_amount * w_billed) + (claim_complexity * w_complexity) + base_days
+    return round(float(prediction), 2)
+
+
+
