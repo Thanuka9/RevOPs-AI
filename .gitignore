@@ -19,3 +19,14 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Databases, Logs & Test Outputs
+*.db
+*.log
+*_log.txt
+*logs.txt
+pytest_*.txt
+test_*.txt
+single_test.txt
+routes.txt
+
