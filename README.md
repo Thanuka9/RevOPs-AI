@@ -1,5 +1,7 @@
 # RevOps AI: Predictive Revenue Operations & Data Auditing Platform
 
+**Project case study:** [Technical write-up by Thanuka Ellepola](https://thanukaellepola.com/en/blog/revops-ai-multi-agent-rcm-auditing) · [Professional portfolio](https://thanukaellepola.com/en)
+
 ## 🚀 Project Overview
 **RevOps AI** is a production-grade B2B SaaS platform designed to transform Revenue Cycle Management (RCM) through autonomous data auditing and predictive analytics. Built with a focus on healthcare billing and operational efficiency, the platform automates the identification of missing data, predicts payment timelines using machine learning, and integrates seamlessly with CRM/Project Management tools like Monday.com.
 
